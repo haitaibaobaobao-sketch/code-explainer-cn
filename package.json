@@ -1,0 +1,70 @@
+{
+  "name": "code-explainer-cn",
+  "displayName": "代码中文讲解",
+  "description": "选中一段代码，一键用中文大白话逐段讲解：它在干什么、关键在哪、要注意什么。用你自己的 DeepSeek API Key。",
+  "version": "1.0.0",
+  "publisher": "xiaomao-lolita",
+  "license": "MIT",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/haitaibaobaobao-sketch/code-explainer-cn"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Education"
+  ],
+  "keywords": [
+    "代码",
+    "讲解",
+    "中文",
+    "explain",
+    "deepseek",
+    "ai"
+  ],
+  "activationEvents": [
+    "onCommand:codeExplainer.explain"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeExplainer.explain",
+        "title": "中文讲解这段代码",
+        "category": "代码中文讲解"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "codeExplainer.explain",
+          "when": "editorHasSelection",
+          "group": "z_commands@8"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "代码中文讲解",
+      "properties": {
+        "codeExplainer.apiKey": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "大模型 API Key。默认用 DeepSeek：去 [platform.deepseek.com](https://platform.deepseek.com) 注册 → API keys → 创建一个填这里。"
+        },
+        "codeExplainer.baseUrl": {
+          "type": "string",
+          "default": "https://api.deepseek.com",
+          "description": "接口地址（任何 OpenAI 兼容接口都行）"
+        },
+        "codeExplainer.model": {
+          "type": "string",
+          "default": "deepseek-chat",
+          "description": "模型名"
+        }
+      }
+    }
+  }
+}
